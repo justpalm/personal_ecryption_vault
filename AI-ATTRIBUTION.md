@@ -26,3 +26,8 @@ This file records AI-assisted tasks for CS 465 Final Project transparency and ev
 - Tool: Antigravity
 - Task: Added explanatory comments to each helper and unit test in tests/crypto.test.ts to document what each test verifies and why.
 - Review: TODO
+
+## 2026-12-11: DAILY-LOG.md (new file)
+- Tool: Antigravity
+- Task: Created an editable daily work log and handoff file with a top-level "Things to pick up!" checklist and Day 1 summary.
+- Review: TODO
