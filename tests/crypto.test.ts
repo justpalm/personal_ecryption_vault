@@ -33,6 +33,11 @@ import {
   validateVaultEnvelope,
 } from "../src/crypto/index";
 
+/**
+ * Builds a realistic in-memory VaultDataV1 fixture with two secrets
+ * (including optional notes, sourceUrl, and Unicode/emoji characters)
+ * so tests can verify lossless encryption and decryption.
+ */
 function makeSampleVault(): VaultDataV1 {
   const now = "2026-12-11T18:30:00.000Z";
   return {
@@ -59,6 +64,10 @@ function makeSampleVault(): VaultDataV1 {
   };
 }
 
+/**
+ * Simulates an attacker modifying stored data on disk by decoding a Base64
+ * field (ciphertext, salt, or IV), XOR-flipping one bit, and re-encoding it.
+ */
 function flipBitInBase64(encoded: string, byteIndex = 0, bitMask = 0x01): string {
   const bytes = base64ToBytes(encoded);
   const targetIndex = Math.min(byteIndex, bytes.byteLength - 1);
@@ -70,11 +79,15 @@ function flipBitInBase64(encoded: string, byteIndex = 0, bitMask = 0x01): string
   return bytesToBase64(bytes);
 }
 
+// Reset any Vitest spies/mocks (e.g., mocked RNG or console spies) after each test.
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
 describe("Core Web Crypto module (src/crypto)", () => {
+  // 1. Happy path: verify both an empty vault and a populated vault survive
+  //    PBKDF2 key derivation + AES-256-GCM encryption + decryption intact,
+  //    and that no plaintext secret or password leaks into the stored JSON envelope.
   it("encrypts and decrypts an empty vault and populated vault round-trip", async () => {
     const masterPassword = "correct-horse-battery-staple-!42";
     const emptyVault = createEmptyVaultData(new Date("2026-12-11T18:00:00.000Z"));
@@ -103,6 +116,11 @@ describe("Core Web Crypto module (src/crypto)", () => {
     expect(unlockedPopulated.data).toEqual(sampleVault);
   });
 
+  // 2. Unlocked session workflow: when the user unlocks the vault, the derived
+  //    CryptoKey is exported to a 32-byte Base64 string for RAM-only
+  //    chrome.storage.session. Later writes (like saving a secret or right-click
+  //    clip) import that key back and re-encrypt with a fresh IV while keeping
+  //    the existing KDF salt and iteration count.
   it("supports session key export/import and re-encryption with a fresh IV", async () => {
     const masterPassword = "session-key-test-password-99";
     const initialData = makeSampleVault();
@@ -141,6 +159,9 @@ describe("Core Web Crypto module (src/crypto)", () => {
     expect(reUnlocked.data).toEqual(updatedData);
   });
 
+  // 3. Key export/import guards: a key marked non-extractable must refuse export,
+  //    and importSessionKey must reject malformed Base64 or wrong key byte lengths
+  //    (AES-256 requires exactly 32 bytes).
   it("rejects non-extractable session key export and malformed session keys", async () => {
     const salt = generateSalt();
     const nonExtractableKey = await deriveVaultKey("password-123", salt, MIN_PBKDF2_ITERATIONS, false);
@@ -151,6 +172,9 @@ describe("Core Web Crypto module (src/crypto)", () => {
     await expect(importSessionKey("not-valid-base64!")).rejects.toThrow(VaultValidationError);
   });
 
+  // 4. Authentication failure on wrong credentials: guessing a wrong password
+  //    (or an empty password) or using a key derived from a different salt must
+  //    fail AES-GCM authentication cleanly with VaultDecryptionError.
   it("rejects wrong master password and wrong key cleanly", async () => {
     const vault = makeSampleVault();
     const { envelope } = await encryptVault(vault, "right-master-password");
@@ -165,6 +189,9 @@ describe("Core Web Crypto module (src/crypto)", () => {
     await expect(decryptVaultWithKey(envelope, wrongKey)).rejects.toThrow(VaultDecryptionError);
   });
 
+  // 5. Integrity of encrypted payload: AES-GCM appends a 16-byte authentication
+  //    tag at the end of ciphertext. Flipping a single bit in either the encrypted
+  //    body or that trailing auth tag must fail decryption.
   it("rejects tampered ciphertext and tampered GCM authentication tag", async () => {
     const masterPassword = "tamper-test-password";
     const { envelope, key } = await encryptVault(makeSampleVault(), masterPassword);
@@ -192,6 +219,11 @@ describe("Core Web Crypto module (src/crypto)", () => {
     );
   });
 
+  // 6. AAD (Additional Authenticated Data) protection: KDF and cipher metadata
+  //    are stored in plaintext so we know how to unlock the vault, so we bind
+  //    { version, kdf, cipher } into AES-GCM AAD. Any tampering with iterations,
+  //    salt, or IV must be caught—either by schema bounds (< 600k) or by GCM
+  //    authentication (even if the attacker never touches the key).
   it("rejects tampered AAD fields (KDF iterations, salt, and IV)", async () => {
     const masterPassword = "aad-binding-password";
     const { envelope, key } = await encryptVault(makeSampleVault(), masterPassword);
@@ -239,6 +271,9 @@ describe("Core Web Crypto module (src/crypto)", () => {
     );
   });
 
+  // 7. Deterministic AAD serialization: if an exported JSON backup is pretty-printed
+  //    or has its object keys reordered, buildVaultAad reconstructs { version,
+  //    kdf, cipher } in fixed key order so AAD bytes still match and decrypt.
   it("produces canonical AAD bytes regardless of input object key order", async () => {
     const masterPassword = "canonical-aad-password";
     const sampleVault = makeSampleVault();
@@ -260,6 +295,9 @@ describe("Core Web Crypto module (src/crypto)", () => {
     expect(aadA).toEqual(aadB);
   });
 
+  // 8. Nonce / salt uniqueness: AES-GCM security collapses if an IV is ever
+  //    reused under the same key. Verify 20 consecutive writes with the same key
+  //    all get distinct 12-byte IVs and ciphertexts, and new vaults get fresh salts.
   it("generates unique 12-byte IVs and 16-byte salts across repeated encryptions", async () => {
     const masterPassword = "unique-nonce-password";
     const vault = makeSampleVault();
@@ -284,6 +322,8 @@ describe("Core Web Crypto module (src/crypto)", () => {
     expect(second.envelope.ciphertext).not.toBe(first.envelope.ciphertext);
   });
 
+  // 9. Defensive RNG check: stub crypto.getRandomValues to return the exact same
+  //    bytes every time and confirm generateIv(previousIv) refuses to reuse an IV.
   it("guards against duplicate IVs if CSPRNG repeats the previous IV", () => {
     const fixedByte = 0x42;
     const expectedSameIv = bytesToBase64(new Uint8Array(IV_BYTE_LENGTH).fill(fixedByte));
@@ -297,6 +337,10 @@ describe("Core Web Crypto module (src/crypto)", () => {
     expect(() => generateIv(expectedSameIv)).toThrow(VaultCryptoError);
   });
 
+  // 10. Strict schema & encoding validation: untrusted JSON (imported backups
+  //     or disk storage) must reject bad JSON, wrong versions, extra unknown keys,
+  //     wrong salt/IV/ciphertext byte lengths, non-canonical Base64 padding, and
+  //     malformed VaultDataV1 records before any crypto operation runs.
   it("rejects invalid envelope and vault data schemas", () => {
     expect(() => parseVaultEnvelope("")).toThrow(VaultValidationError);
     expect(() => parseVaultEnvelope("{not-json")).toThrow(VaultValidationError);
@@ -400,6 +444,8 @@ describe("Core Web Crypto module (src/crypto)", () => {
     ).toThrow(VaultValidationError);
   });
 
+  // 11. KDF policy enforcement: callers cannot accidentally weaken PBKDF2 below
+  //     600,000 iterations or pass a salt that isn't exactly 16 bytes.
   it("enforces minimum PBKDF2 iterations and exact salt length on key derivation", async () => {
     const salt = generateSalt();
     await expect(deriveVaultKey("pw", salt, 599_999)).rejects.toThrow(VaultValidationError);
@@ -411,6 +457,8 @@ describe("Core Web Crypto module (src/crypto)", () => {
     );
   });
 
+  // 12. Zero-logging guarantee: neither normal crypto operations nor decryption
+  //     failures should ever write passwords, keys, or secrets to console.
   it("never logs master passwords or plaintext secrets to console", async () => {
     const logSpy = vi.spyOn(console, "log");
     const infoSpy = vi.spyOn(console, "info");

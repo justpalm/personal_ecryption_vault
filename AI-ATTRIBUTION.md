@@ -21,3 +21,8 @@ This file records AI-assisted tasks for CS 465 Final Project transparency and ev
 - Tool: Antigravity
 - Task: Implemented the Milestone 3 native Web Crypto module (PBKDF2-HMAC-SHA256 >= 600,000 iterations, AES-256-GCM, 16-byte salt, unique 12-byte IV, canonical { version, kdf, cipher } AAD binding, schema validation, and session key export/import helpers) along with Vitest unit tests.
 - Review: TODO
+
+## 2026-12-11: tests/crypto.test.ts
+- Tool: Antigravity
+- Task: Added explanatory comments to each helper and unit test in tests/crypto.test.ts to document what each test verifies and why.
+- Review: TODO
