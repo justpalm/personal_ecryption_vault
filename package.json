@@ -1,0 +1,24 @@
+{
+  "name": "encrypted-secrets-vault",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first MV3 Chrome Extension Encrypted Secrets Vault using Web Crypto (PBKDF2-HMAC-SHA256 + AES-256-GCM).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/chrome": "^0.1.24",
+    "@types/node": "^26.6.12",
+    "eslint": "^9.39.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,23 @@
+# AI Attribution Log
+
+This file records AI-assisted tasks for CS 465 Final Project transparency and evidence, following the project's `AGENTS.md` workflow.
+
+## 2026-12-11: AGENTS.md (new file), .gitignore (new file), SPEC.md (new file), THREAT-MODEL.md (new file)
+- Tool: Antigravity
+- Task: Created project instruction file (summarizing CS 465 final project spec and Wilkerson's Task Delegation guide), initialized repository hygiene, and drafted initial architecture specification and threat model for the MV3 Encrypted Secrets Vault extension.
+- Review: TODO
+
+## 2026-12-11: package.json (new file), package-lock.json (new file), tsconfig.json (new file), vite.config.ts (new file), eslint.config.js (new file), public/manifest.json (new file), popup.html (new file), src/shared/constants.ts (new file), src/popup/popup.css (new file), src/popup/main.ts (new file), src/background/index.ts (new file), tests/smoke.test.ts (new file)
+- Tool: Antigravity
+- Task: Set up Milestone 2 TypeScript, Vite, Vitest, and ESLint Chrome Extension (MV3) scaffold with least-privilege manifest permissions, minimal popup and service worker stubs, and a manifest smoke test.
+- Review: TODO
+
+## 2026-12-11: MILESTONES.md (new file)
+- Tool: Antigravity
+- Task: Created a quick-reference milestones document summarizing all 9 project milestones, their current status, and done criteria from the project plan and Google Sheets tracker.
+- Review: TODO
+
+## 2026-12-11: src/crypto/types.ts (new file), src/crypto/encoding.ts (new file), src/crypto/validation.ts (new file), src/crypto/vaultCrypto.ts (new file), src/crypto/index.ts (new file), tests/crypto.test.ts (new file)
+- Tool: Antigravity
+- Task: Implemented the Milestone 3 native Web Crypto module (PBKDF2-HMAC-SHA256 >= 600,000 iterations, AES-256-GCM, 16-byte salt, unique 12-byte IV, canonical { version, kdf, cipher } AAD binding, schema validation, and session key export/import helpers) along with Vitest unit tests.
+- Review: TODO

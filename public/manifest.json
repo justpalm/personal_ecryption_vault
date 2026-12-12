@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Encrypted Secrets Vault",
+  "version": "0.1.0",
+  "description": "Local-first encrypted secrets vault using Web Crypto (PBKDF2-HMAC-SHA256 + AES-256-GCM).",
+  "permissions": ["storage", "alarms", "contextMenus"],
+  "action": {
+    "default_title": "Encrypted Secrets Vault",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}
