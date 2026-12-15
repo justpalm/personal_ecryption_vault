@@ -6,10 +6,10 @@ A lightweight, editable daily work log and handoff tracker for the **Encrypted S
 
 ## Things to pick up!
 
-- [ ] Finish reviewing the code additions from Milestones 3 & 4 (`src/crypto/`, `src/vault/`, `tests/crypto.test.ts`, `tests/vault.test.ts`)
+- [ ] Finish reviewing the code additions from Milestones 3–5 (`src/crypto/`, `src/vault/`, `src/popup/`, and `tests/`)
 - [ ] Fill in `Review:` notes in `AI-ATTRIBUTION.md` once reviewed
-- [ ] Push local Git commits to your remote repository (`git push`)
-- [ ] Finish Milestone 5: Popup UI (`src/popup/`)
+- [x] Push local Git commits to your remote repository (`git push`) — pushed through `46a87dc`
+- [ ] Start Milestone 6: Right-Click Context Menu Capture (`chrome.contextMenus.onClicked`)
 
 ---
 
@@ -33,6 +33,16 @@ A lightweight, editable daily work log and handoff tracker for the **Encrypted S
 - **Verification:** `npm test` (22/22 passing across `tests/smoke.test.ts`, `tests/crypto.test.ts`, `tests/vault.test.ts`).
 - **Time Logged (Google Sheet):** `2.0` hrs (`10:30`–`12:30`; `4.75` hrs cumulative, `5.25` hrs remaining to 10-hour target).
 - **Notes:** Milestone 4 changes are in the working tree awaiting review and commit.
+
+---
+
+### 2026-12-15 (Day 3)
+- **Milestones Completed:**
+  - **Milestone 5:** Finalized Popup UI design decisions and implemented CSP-safe popup (`src/popup/helpers.ts`, `src/popup/controller.ts`, `src/popup/render.ts`, `src/popup/main.ts`, `src/popup/popup.css`) + 12 unit tests (`tests/popupController.test.ts`).
+  - **Housekeeping & Handoff:** Marked Milestone 5 `Done`, committed & pushed Milestones 4–5 (`46a87dc` on `origin/main`), and drafted the Milestone 6 handoff prompt.
+- **Verification:** `npx tsc --noEmit`, `npm run lint`, `npm test` (`34/34` passing), and `npm run build` all passed.
+- **Time Logged (Google Sheet):** `2.0` hrs (`11:30`–`13:30`; `6.75` hrs cumulative, `3.25` hrs remaining to 10-hour target).
+- **Notes:** Ready to begin Milestone 6 in a fresh chat.
 
 ---
 
