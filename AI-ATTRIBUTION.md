@@ -31,3 +31,14 @@ This file records AI-assisted tasks for CS 465 Final Project transparency and ev
 - Tool: Antigravity
 - Task: Created an editable daily work log and handoff file with a top-level "Things to pick up!" checklist and Day 1 summary.
 - Review: TODO
+
+
+## 2026-12-14: src/shared/constants.ts, src/vault/types.ts (new file), src/vault/chromeAdapters.ts (new file), src/vault/storage.ts (new file), src/vault/autoLock.ts (new file), src/vault/vaultService.ts (new file), src/vault/index.ts (new file), src/background/index.ts, tests/vault.test.ts (new file)
+- Tool: Antigravity
+- Task: Implemented Milestone 4 vault storage, RAM-only session key and pending clip handling (TRUSTED_CONTEXTS), configurable chrome.alarms auto-lock, item CRUD, encrypted backup export/import, and master password rotation, along with mocked Chrome storage/alarms unit tests.
+- Review: TODO
+
+## 2026-12-15: src/shared/constants.ts, src/popup/helpers.ts (new file), src/popup/controller.ts (new file), src/popup/render.ts (new file), src/popup/main.ts, src/popup/popup.css, tests/popupController.test.ts (new file)
+- Tool: Antigravity
+- Task: Planned and implemented Milestone 5 Popup UI (Create/Corrupted Recovery/Unlock/Secrets List/Add-Edit Form/Settings, pending-clip banner, 15s clipboard auto-clear with OS warning, throttled touchAutoLock, chrome.storage.onChanged session wipe, and encrypted backup export/import) under strict MV3 CSP with unit tests.
+- Review: TODO

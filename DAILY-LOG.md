@@ -6,10 +6,10 @@ A lightweight, editable daily work log and handoff tracker for the **Encrypted S
 
 ## Things to pick up!
 
-- [ ] Finish reviewing the code additions from Milestone 3, especially the tests (`tests/crypto.test.ts`) and cryptographic functionalities (`src/crypto/`)
+- [ ] Finish reviewing the code additions from Milestones 3 & 4 (`src/crypto/`, `src/vault/`, `tests/crypto.test.ts`, `tests/vault.test.ts`)
 - [ ] Fill in `Review:` notes in `AI-ATTRIBUTION.md` once reviewed
 - [ ] Push local Git commits to your remote repository (`git push`)
-- [ ] Start Milestone 4: Vault Storage, Auto-Lock & Password Rotation (`chrome.storage.local`, `chrome.storage.session`, `chrome.alarms`)
+- [ ] Finish Milestone 5: Popup UI (`src/popup/`)
 
 ---
 
@@ -23,6 +23,16 @@ A lightweight, editable daily work log and handoff tracker for the **Encrypted S
 - **Verification:** `npm test` (14/14 passing), `npx tsc --noEmit`, `npm run lint`, and `npm run build` all passed.
 - **Time Logged (Google Sheet):** `2.0` hrs (`8.0` hrs remaining to 10-hour target).
 - **Notes:** Local repo committed on `master` (`d8a2b9d`, before `tests/crypto.test.ts` comments and `DAILY-LOG.md`); ready to push once a remote repo is created.
+
+---
+
+### 2026-12-14 (Day 2)
+- **Milestones Completed:**
+  - **Milestone 4:** Implemented vault storage, RAM-only session key and pending clip handling (`TRUSTED_CONTEXTS`), `chrome.alarms` auto-lock, item CRUD, encrypted backup export/import, and master password rotation (`src/vault/`, `src/background/index.ts`, `src/shared/constants.ts`), plus 8 unit tests in `tests/vault.test.ts`.
+  - **Milestone 5 (Started):** Read specs/vault code and began Popup UI architecture & UX design decisions.
+- **Verification:** `npm test` (22/22 passing across `tests/smoke.test.ts`, `tests/crypto.test.ts`, `tests/vault.test.ts`).
+- **Time Logged (Google Sheet):** `2.0` hrs (`10:30`–`12:30`; `4.75` hrs cumulative, `5.25` hrs remaining to 10-hour target).
+- **Notes:** Milestone 4 changes are in the working tree awaiting review and commit.
 
 ---
 

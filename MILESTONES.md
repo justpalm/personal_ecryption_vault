@@ -8,9 +8,9 @@ Quick reference for the 9 bounded milestones tracked in the [Google Sheets Time 
 | :- | :--- | :--- | :--- | :--- |
 | **1** | **Project Spec & Threat Model** | Setup | Done (`2026-12-11`) | [SPEC.md](SPEC.md), [THREAT-MODEL.md](THREAT-MODEL.md), [AGENTS.md](AGENTS.md) — MV3 popup + `contextMenus` + PBKDF2/AES-GCM design |
 | **2** | **Project Scaffold** | Setup | Done (`2026-12-11`) | TS + Vite + Vitest + ESLint + MV3 `manifest.json`; `npm run build`, `npm test`, `npx tsc --noEmit`, `npm run lint` |
-| **3** | **Core Crypto Module + Unit Tests** | Execution | Not Started | PBKDF2-HMAC-SHA256 (≥ 600k iterations), AES-256-GCM, 16-byte salt, unique 12-byte IV, AAD binding, tamper & wrong-password tests |
-| **4** | **Vault Storage, Auto-Lock & Password Rotation** | Execution | Not Started | `chrome.storage.local` (`VaultEnvelopeV1`) + RAM-only `chrome.storage.session` + `chrome.alarms` idle lock + master password change |
-| **5** | **Popup UI** | Execution | Not Started | Create / Unlock / Search / Add / View / Copy / Edit / Delete / Lock / Change Password / Encrypted Export & Import + clipboard auto-clear |
+| **3** | **Core Crypto Module + Unit Tests** | Execution | Done (`2026-12-11`) | PBKDF2-HMAC-SHA256 (≥ 600k iterations), AES-256-GCM, 16-byte salt, unique 12-byte IV, AAD binding, tamper & wrong-password tests |
+| **4** | **Vault Storage, Auto-Lock & Password Rotation** | Execution | Done (`2026-12-14`) | `chrome.storage.local` (`VaultEnvelopeV1`) + RAM-only `chrome.storage.session` + `chrome.alarms` idle lock + master password change |
+| **5** | **Popup UI** | Execution | Done (`2026-12-15`) | Create / Unlock / Search / Add / View / Copy / Edit / Delete / Lock / Change Password / Encrypted Export & Import + clipboard auto-clear |
 | **6** | **Right-Click Context Menu Capture** | Execution | Not Started | `"Save selection to Vault"` via `contextMenus` (no `<all_urls>`); unlocked direct save vs. locked RAM-only pending clip + badge |
 | **7** | **Security Verification & Chrome DevTools Audit** | Verification | Not Started | Load unpacked `dist/` in Chrome; prove ciphertext-only `chrome.storage.local`, tamper rejection, and auto-lock with screenshots |
 | **8** | **Final Report (2+ pages) & Time Log (10–15 hrs)** | Deliverable | In Progress | Design, threat model & limitations, testing evidence, AI assessment/attribution, and Google Sheets time log export |
