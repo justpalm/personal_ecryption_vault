@@ -414,7 +414,7 @@ describe("PopupController state machine (src/popup/controller.ts)", () => {
 
     await harness.controller.unlock("wrong-password");
     expect(harness.controller.getState().screen).toBe("locked");
-    expect(harness.controller.getState().error).toContain("Incorrect master password");
+    expect(harness.controller.getState().error).toBe("Incorrect master password.");
     expect(harness.controller.getState().items).toEqual([]);
 
     await harness.controller.unlock("correct-master-pass-123");
@@ -585,6 +585,14 @@ describe("PopupController state machine (src/popup/controller.ts)", () => {
     await harness.controller.saveAutoLockMinutes("15");
     expect(harness.controller.getState().settings.autoLockMinutes).toBe(15);
 
+    const wrongCurrent = await harness.controller.updateMasterPassword(
+      "wrong-current-password",
+      "new-strong-master-pass-456",
+      "new-strong-master-pass-456",
+    );
+    expect(wrongCurrent).toBe(false);
+    expect(harness.controller.getState().error).toBe("Incorrect current master password.");
+
     const changed = await harness.controller.updateMasterPassword(
       "correct-master-pass-123",
       "new-strong-master-pass-456",
@@ -606,6 +614,26 @@ describe("PopupController state machine (src/popup/controller.ts)", () => {
     expect(confirmedAttempt).toBe(true);
     expect(harness.controller.getState().screen).toBe("locked");
     expect(harness.controller.getState().items).toEqual([]);
+  });
+
+  it("transitions to corrupted recovery if session decryption fails during initialize (tampered envelope)", async () => {
+    const harness = createMockHarness({
+      state: "unlocked",
+      expiresAt: 1_700_000_500_000,
+      hasPendingClip: false,
+    });
+    harness.setItems([makeItem({ id: "a", secret: "do-not-leak" })]);
+    vi.mocked(harness.vault.loadVaultData).mockRejectedValueOnce(
+      new VaultDecryptionError("Failed to decrypt vault: incorrect master password or corrupted envelope."),
+    );
+
+    await harness.controller.initialize();
+
+    const state = harness.controller.getState();
+    expect(state.screen).toBe("corrupted");
+    expect(state.busy).toBe(false);
+    expect(state.items).toEqual([]);
+    expect(state.corruptedDetail).toContain("corrupted envelope");
   });
 
   it("enforces strict MV3 CSP patterns in popup.html and DOM renderer", () => {

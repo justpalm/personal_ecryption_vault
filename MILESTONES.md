@@ -11,8 +11,8 @@ Quick reference for the 9 bounded milestones tracked in the [Google Sheets Time 
 | **3** | **Core Crypto Module + Unit Tests** | Execution | Done (`2026-12-11`) | PBKDF2-HMAC-SHA256 (≥ 600k iterations), AES-256-GCM, 16-byte salt, unique 12-byte IV, AAD binding, tamper & wrong-password tests |
 | **4** | **Vault Storage, Auto-Lock & Password Rotation** | Execution | Done (`2026-12-14`) | `chrome.storage.local` (`VaultEnvelopeV1`) + RAM-only `chrome.storage.session` + `chrome.alarms` idle lock + master password change |
 | **5** | **Popup UI** | Execution | Done (`2026-12-15`) | Create / Unlock / Search / Add / View / Copy / Edit / Delete / Lock / Change Password / Encrypted Export & Import + clipboard auto-clear |
-| **6** | **Right-Click Context Menu Capture** | Execution | Not Started | `"Save selection to Vault"` via `contextMenus` (no `<all_urls>`); unlocked direct save vs. locked RAM-only pending clip + badge |
-| **7** | **Security Verification & Chrome DevTools Audit** | Verification | Not Started | Load unpacked `dist/` in Chrome; prove ciphertext-only `chrome.storage.local`, tamper rejection, and auto-lock with screenshots |
+| **6** | **Right-Click Context Menu Capture** | Execution | Deferred (Stub Only) | Intentionally held off for core verification; `contextMenus` permission + `registerContextMenu()` stub retained for future work |
+| **7** | **Security Verification & Chrome DevTools Audit** | Verification | Done (`2026-12-16`) | Automated checks (`35/35`) + `dist/` build + Chrome DevTools screenshots & recovery audit in [VERIFICATION.md](VERIFICATION.md) |
 | **8** | **Final Report (2+ pages) & Time Log (10–15 hrs)** | Deliverable | In Progress | Design, threat model & limitations, testing evidence, AI assessment/attribution, and Google Sheets time log export |
 | **9** | **Combine & Submit Single PDF on Canvas** | Deliverable | Not Started | Report + Time Log + Evidence + accessible repository link |
 
@@ -42,15 +42,12 @@ Quick reference for the 9 bounded milestones tracked in the [Google Sheets Time 
 - Build popup flows for **Create Vault**, **Unlock Vault**, **Secrets List** (search/filter, masked reveal toggle, copy with clipboard warning/auto-clear, add/edit/delete), **Lock**, **Change Master Password**, and **Encrypted Backup Export/Import**.
 - **Done when:** UI flows work cleanly under strict MV3 CSP (no inline scripts/styles), build passes, and core UI/state logic has tests.
 
-### 6. Right-Click Context Menu Capture
-- Wire `chrome.contextMenus.onClicked` for `"Save selection to Vault"` in the background service worker.
-- **Unlocked:** decrypt from `chrome.storage.local` using session key, append item (`sourceUrl`, page title), re-encrypt with a **new random IV**, reset auto-lock alarm, show `"OK"` badge.
-- **Locked / No Vault:** hold pending selection transiently in RAM-only `chrome.storage.session` with short expiration and `"!"` badge; let user **Save to Vault** or **Discard** after unlocking.
-- **Done when:** Both unlocked and locked flows are implemented and tested without requesting host permissions or injecting content scripts.
+### 6. Right-Click Context Menu Capture — *Deferred (Stub Only)*
+- `contextMenus` permission in [public/manifest.json](public/manifest.json) and `registerContextMenu()` in [src/background/index.ts](src/background/index.ts) remain as a dormant stub for potential future work; `chrome.contextMenus.onClicked` capture is intentionally held off so Milestone 7 focuses on verifying Milestones 1–5.
 
-### 7. Security Verification & Chrome DevTools Audit
-- Load `dist/` as an unpacked extension in Chrome and run end-to-end manual verification.
-- Capture evidence screenshots: `chrome.storage.local` showing ciphertext only, tampered envelope failing decryption cleanly, auto-lock clearing session state, and right-click capture working on a local test page.
+### 7. Security Verification & Chrome DevTools Audit — *Done*
+- Automated checks (`npx tsc --noEmit`, `npm run lint`, `npm test` `35/35`, `npm run build`) verified against `dist/`.
+- Loaded `dist/` as an unpacked extension in Chrome and captured DevTools & UI evidence in [VERIFICATION.md](VERIFICATION.md): least-privilege permissions/zero site access, ciphertext-only `chrome.storage.local`, KDF-downgrade tamper triggering **Vault Recovery**, backup validation rejection, `chrome.alarms` auto-lock wiping `chrome.storage.session`, and master password rotation generating a fresh salt & IV.
 
 ### 8. Final Report & Time Log
 - Export Google Sheets time log (10–15 hours spread across multiple days) and finalize [AI-ATTRIBUTION.md](AI-ATTRIBUTION.md) reviews.

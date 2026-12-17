@@ -8,8 +8,11 @@ A lightweight, editable daily work log and handoff tracker for the **Encrypted S
 
 - [ ] Finish reviewing the code additions from Milestones 3–5 (`src/crypto/`, `src/vault/`, `src/popup/`, and `tests/`)
 - [ ] Fill in `Review:` notes in `AI-ATTRIBUTION.md` once reviewed
-- [x] Push local Git commits to your remote repository (`git push`) — pushed through `46a87dc`
-- [ ] Start Milestone 6: Right-Click Context Menu Capture (`chrome.contextMenus.onClicked`)
+- [x] Push local Git commits to your remote repository (`git push`) — pushed through `f734b8c`
+- [x] Run manual Chrome DevTools audit & capture screenshots using [VERIFICATION.md](VERIFICATION.md) (Milestone 7)
+- [x] Verified overwrite/import recovery from **Vault Recovery** in Chrome
+- [ ] Start Milestone 8: Final Report (2+ pages) & export Google Sheets Time Log (10–15 hrs)
+- [ ] (Deferred) Milestone 6: Right-Click Context Menu Capture (`chrome.contextMenus.onClicked`) — left as dormant stub for now
 
 ---
 
@@ -40,9 +43,18 @@ A lightweight, editable daily work log and handoff tracker for the **Encrypted S
 - **Milestones Completed:**
   - **Milestone 5:** Finalized Popup UI design decisions and implemented CSP-safe popup (`src/popup/helpers.ts`, `src/popup/controller.ts`, `src/popup/render.ts`, `src/popup/main.ts`, `src/popup/popup.css`) + 12 unit tests (`tests/popupController.test.ts`).
   - **Housekeeping & Handoff:** Marked Milestone 5 `Done`, committed & pushed Milestones 4–5 (`46a87dc` on `origin/main`), and drafted the Milestone 6 handoff prompt.
-- **Verification:** `npx tsc --noEmit`, `npm run lint`, `npm test` (`34/34` passing), and `npm run build` all passed.
+  - **Milestone 7 (In Progress):** Intentionally deferred Milestone 6 (keeping `contextMenus` stub), fixed `PopupController.initialize()` to route `VaultDecryptionError` to the `"corrupted"` recovery screen (with unit test), created `VERIFICATION.md` Chrome DevTools checklist, and verified `dist/` build.
+- **Verification:** `npx tsc --noEmit`, `npm run lint`, `npm test` (`35/35` passing), and `npm run build` all passed.
 - **Time Logged (Google Sheet):** `2.0` hrs (`11:30`–`13:30`; `6.75` hrs cumulative, `3.25` hrs remaining to 10-hour target).
-- **Notes:** Ready to begin Milestone 6 in a fresh chat.
+- **Notes:** Ready for manual Chrome DevTools testing & screenshots via `VERIFICATION.md`.
+
+---
+
+### 2026-12-16 (Day 4)
+- **Milestones Completed:**
+  - **Milestone 7:** Completed manual Chrome DevTools audit on unpacked `dist/` and captured evidence screenshots: least-privilege permissions (`"no special permissions"` / `"no additional site access"`), ciphertext-only `chrome.storage.local`, `chrome.alarms` auto-lock wiping `chrome.storage.session` (`{}`), master password rotation with new salt/IV + old password rejection, backup validation rejection, and KDF-downgrade tamper triggering **Vault Recovery**.
+- **Verification:** `VERIFICATION.md` updated and Milestone 7 marked `Done` in `MILESTONES.md`.
+- **Notes / Next:** Remember to restore your clean backup (or reset) if Chrome is still on the **Vault Recovery** screen, then move on to **Milestone 8** (Final Report & Time Log).
 
 ---
 

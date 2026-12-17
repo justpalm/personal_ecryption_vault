@@ -1,5 +1,10 @@
 // AI-assisted: see AI-ATTRIBUTION.md
-import type { VaultDataV1, VaultEnvelopeV1, VaultItemV1 } from "../crypto/index";
+import {
+  type VaultDataV1,
+  VaultDecryptionError,
+  type VaultEnvelopeV1,
+  type VaultItemV1,
+} from "../crypto/index";
 import {
   CLIPBOARD_AUTO_CLEAR_SECONDS,
   DEFAULT_AUTO_LOCK_MINUTES,
@@ -295,6 +300,19 @@ export class PopupController {
     };
   }
 
+  private enterCorruptedScreen(detail: string): void {
+    this.wipeInMemorySecrets();
+    this.emit({
+      screen: "corrupted",
+      busy: false,
+      corruptedDetail: detail,
+      corruptedConfirmReset: false,
+      corruptedImportOpen: false,
+      error: null,
+      notice: null,
+    });
+  }
+
   private handleAsyncError(error: unknown): void {
     if (error instanceof VaultLockedError) {
       this.wipeInMemorySecrets();
@@ -307,16 +325,7 @@ export class PopupController {
       return;
     }
     if (error instanceof VaultCorruptedError) {
-      this.wipeInMemorySecrets();
-      this.emit({
-        screen: "corrupted",
-        busy: false,
-        corruptedDetail: error.message,
-        corruptedConfirmReset: false,
-        corruptedImportOpen: false,
-        error: null,
-        notice: null,
-      });
+      this.enterCorruptedScreen(error.message);
       return;
     }
     this.emit({
@@ -392,6 +401,10 @@ export class PopupController {
         settings: nextSettings,
       });
     } catch (error: unknown) {
+      if (error instanceof VaultDecryptionError) {
+        this.enterCorruptedScreen(error.message);
+        return;
+      }
       this.handleAsyncError(error);
     }
   }
@@ -539,6 +552,14 @@ export class PopupController {
         notice: null,
       });
     } catch (error: unknown) {
+      if (error instanceof VaultDecryptionError) {
+        this.emit({
+          busy: false,
+          error: "Incorrect master password.",
+          notice: null,
+        });
+        return;
+      }
       this.handleAsyncError(error);
     }
   }
@@ -930,6 +951,14 @@ export class PopupController {
       });
       return true;
     } catch (error: unknown) {
+      if (error instanceof VaultDecryptionError) {
+        this.emit({
+          busy: false,
+          error: "Incorrect current master password.",
+          notice: null,
+        });
+        return false;
+      }
       this.handleAsyncError(error);
       return false;
     }
