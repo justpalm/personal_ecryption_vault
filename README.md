@@ -16,3 +16,12 @@ A local-first Chrome Manifest V3 extension that stores secrets encrypted at rest
 
 - **Checks:** `npm test` · `npx tsc --noEmit` · `npm run lint`
 - **Docs:** [SPEC.md](SPEC.md) · [THREAT-MODEL.md](THREAT-MODEL.md) · [VERIFICATION.md](VERIFICATION.md) · [FINAL-REPORT.md](FINAL-REPORT.md) · [AI-ATTRIBUTION.md](AI-ATTRIBUTION.md)
+
+
+## Demo Video
+
+Here's a link to a demo video showing off the extension!
+https://1drv.ms/v/c/aef8543b2aa425b5/IQBI8K3UCm_eTZoa3A89WKTBAcfhcb4gUy32TqektywbdDA?e=mv2nQh
+
+
+
